@@ -11,89 +11,738 @@
       
 /* ===== MENÚ PRINCIPAL TEKNOVA ===== */
 
-.navbar {
-  width: min(100% - 40px, 1140px);
-  margin: 0 auto;
-  padding: 16px 0;
+/* =========================================================
+   TEKNOVA — SISTEMA RESPONSIVE MEJORADO
+   Escritorio, laptops, tablets y móviles
+========================================================= */
+
+/* Ajustes generales */
+html {
+  scroll-padding-top: 24px;
 }
 
-.navbar nav {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  flex-wrap: wrap;
+body {
+  width: 100%;
+  min-width: 320px;
 }
 
-.navbar nav a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 11px 18px;
-  border-radius: 50px;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.1px;
-  white-space: nowrap;
-  text-decoration: none;
-  transition: background .25s ease, color .25s ease;
+img {
+  max-width: 100%;
 }
 
-.navbar nav a:hover {
-  background: rgba(10, 108, 241, 0.10);
-  color: #0A6CF1;
+.container {
+  width: min(100% - 48px, 1140px);
 }
 
-/* Tablets */
+/* Evitar desbordamientos */
+.service-stage,
+.interactive-preview-box,
+.contact-card-apple,
+.project-card,
+.modal-card {
+  min-width: 0;
+}
+
+.hero-showcase,
+.service-stage,
+.interactive-preview-box {
+  max-width: 100%;
+}
+
+/* Secciones */
+section {
+  padding-block: clamp(64px, 8vw, 104px);
+}
+
+.section-header {
+  padding-inline: 8px;
+}
+
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 3.1rem);
+}
+
+.section-desc {
+  font-size: clamp(0.92rem, 1.5vw, 1.08rem);
+}
+
+/* =========================================================
+   LAPTOPS Y TABLETS GRANDES
+========================================================= */
+
+@media (max-width: 1024px) {
+
+  .container {
+    width: min(100% - 40px, 900px);
+  }
+
+  .borderless-nav-center {
+    gap: 26px;
+  }
+
+  .borderless-nav-links {
+    gap: 24px;
+  }
+
+  .hero-laptop-frame {
+    max-width: 580px;
+  }
+
+  .hero-showcase-img {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .hero-laptop-base {
+    max-width: 630px;
+  }
+
+  .hero-showcase-overlay {
+    max-width: 760px;
+  }
+
+  .hero-badge-card {
+    flex: 1 1 200px;
+  }
+
+  .service-stage {
+    padding: 32px;
+    gap: 28px;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-thumb {
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* =========================================================
+   TABLETS Y MÓVILES GRANDES
+========================================================= */
+
 @media (max-width: 720px) {
-  .navbar {
-    width: calc(100% - 28px);
-    padding: 12px 0;
+
+  .container {
+    width: min(100% - 36px, 600px);
+    padding: 0;
   }
 
-  .navbar nav {
-    gap: 5px;
+  section {
+    padding-block: 68px;
   }
 
-  .navbar nav a {
-    padding: 10px 13px;
-    font-size: 12px;
-  }
-}
-
-/* Celulares */
-@media (max-width: 480px) {
-  .navbar {
-    width: calc(100% - 24px);
+  /* Navegación */
+  .borderless-top-nav {
+    padding: 18px 16px 10px;
   }
 
-  .navbar nav {
+  .borderless-nav-center {
+    width: 100%;
+    justify-content: center;
+    gap: 16px;
+    padding-right: 36px;
+  }
+
+  .borderless-nav-links {
+    justify-content: center;
+    gap: 14px 20px;
+    flex-wrap: wrap;
+  }
+
+  .borderless-nav-links a {
+    font-size: 0.70rem;
+    letter-spacing: 0.07em;
+  }
+
+  .top-brand-logo-img {
+    height: 28px;
+  }
+
+  .theme-toggle-btn {
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+  }
+
+  /* Hero */
+  .hero {
+    padding-bottom: 52px;
+    background-size:
+      100% 100%,
+      18px 18px,
+      18px 18px,
+      100% 100%;
+  }
+
+  .hero-accent-lines {
+    opacity: 0.45;
+  }
+
+  .hero-content-wrap {
+    padding-top: 28px;
+  }
+
+  .hero-brand-lockup {
+    margin-bottom: 22px;
+  }
+
+  .hero-logo-img {
+    width: min(75%, 300px);
+    height: auto;
+    max-height: 76px;
+  }
+
+  .hero-subtitle-intro {
+    max-width: 440px;
+    font-size: 0.94rem;
+    padding-inline: 12px;
+  }
+
+  .hero-tagline {
+    font-size: 0.76rem;
+    letter-spacing: 0.15em;
+  }
+
+  .hero-ctas {
+    margin-bottom: 30px;
+  }
+
+  .btn-empecemos {
+    padding: 13px 28px;
+    font-size: 0.84rem;
+  }
+
+  .hero-showcase {
+    transform: none !important;
+  }
+
+  .hero-laptop-frame {
+    width: 94%;
+    padding: 4px 4px 5px;
+  }
+
+  .hero-laptop-notch {
+    display: none;
+  }
+
+  .hero-showcase-img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .hero-laptop-base {
+    width: 100%;
+    height: 8px;
+    max-width: 100%;
+  }
+
+  .hero-showcase-overlay {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 7px;
-    width: 100%;
+    gap: 12px;
+    margin-top: 22px;
+    padding-inline: 4px;
   }
 
-  .navbar nav a {
-    width: 100%;
-    padding: 11px 7px;
-    font-size: 11px;
-    text-align: center;
+  .hero-badge-card {
+    padding: 15px;
+    min-width: 0;
+    border-radius: 16px;
   }
 
-  .navbar nav a:last-child {
+  .hero-badge-card:last-child {
     grid-column: 1 / -1;
   }
-}
 
-@media (max-width: 480px) {
-  .navbar nav a {
-    font-size: 10px;
-    padding: 10px 5px;
+  .hero-badge-card strong {
+    font-size: 1rem;
+  }
+
+  .hero-badge-card span {
+    font-size: 0.76rem;
+    line-height: 1.45;
+  }
+
+  /* Encabezados */
+  .section-header {
+    margin-bottom: 36px;
+  }
+
+  .section-title {
+    font-size: clamp(1.85rem, 6vw, 2.5rem);
+    line-height: 1.15;
+  }
+
+  .section-desc {
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  /* Servicios */
+  .tabs-wrapper {
+    width: 100%;
+  }
+
+  .services-tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 5px;
+    padding: 7px;
+    border-radius: 18px;
+    margin-bottom: 28px;
+  }
+
+  .service-tab-btn {
+    width: 100%;
+    padding: 13px 10px;
+    font-size: 0.88rem;
+  }
+
+  .service-stage {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 24px 20px;
+    border-radius: 22px;
+  }
+
+  .service-info h3 {
+    font-size: 1.65rem;
+    line-height: 1.2;
+  }
+
+  .service-info p {
+    font-size: 0.94rem;
+  }
+
+  .feature-list li {
+    font-size: 0.88rem;
+    align-items: flex-start;
+    line-height: 1.5;
+  }
+
+  .service-info .btn-primary {
+    width: 100%;
+  }
+
+  .interactive-preview-box {
+    padding: 17px;
+    min-height: auto;
+  }
+
+  .preview-window-bar {
+    gap: 8px;
+  }
+
+  #previewUrl {
+    max-width: 70%;
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
-    letter-spacing: -0.3px;
+  }
+
+  .web-demo-img {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .demo-panel > div > div {
+    min-width: 0;
+  }
+
+  .web-style-pills {
+    width: 100%;
+    gap: 7px;
+  }
+
+  .mini-chip {
+    flex: 1;
+    padding: 9px 8px;
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+
+  .microapp-widget,
+  .uiux-playground {
+    padding: 16px;
+  }
+
+  .microapp-metrics {
+    gap: 8px;
+  }
+
+  .metric-pill {
+    padding: 12px 8px;
+  }
+
+  .metric-pill strong {
+    font-size: 1.15rem;
+  }
+
+  .color-swatches {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  /* Proceso */
+  .process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .process-card {
+    padding: 22px 17px;
+  }
+
+  .process-card h3 {
+    font-size: 1.05rem;
+  }
+
+  .process-card p {
+    font-size: 0.85rem;
+    line-height: 1.55;
+  }
+
+  .step-number {
+    margin-bottom: 15px;
+  }
+
+  /* Portafolio */
+  .filter-bar {
+    gap: 8px;
+    margin-bottom: 30px;
+  }
+
+  .filter-btn {
+    padding: 10px 14px;
+    font-size: 0.78rem;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .project-thumb {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .project-body {
+    padding: 16px;
+  }
+
+  .project-body h3 {
+    font-size: 1.05rem;
+  }
+
+  .project-body p {
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .project-cat {
+    font-size: 0.68rem;
+  }
+
+  .project-link {
+    font-size: 0.78rem;
+  }
+
+  /* Contacto */
+  .contact-section {
+    padding-block: 65px;
+  }
+
+  .contact-card-apple {
+    padding: 38px 24px;
+    border-radius: 22px;
+  }
+
+  .contact-card-apple h2 {
+    font-size: clamp(2rem, 8vw, 2.7rem);
+  }
+
+  .contact-card-apple p {
+    font-size: 0.94rem;
+    margin-bottom: 26px;
+  }
+
+  .contact-pill-actions {
+    gap: 12px;
+  }
+
+  .btn-whatsapp-pill,
+  .btn-facebook-pill {
+    width: 100%;
+    min-width: 0;
+    padding: 15px 20px;
+  }
+
+  /* Footer */
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 22px;
+  }
+
+  .footer-links {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px 22px;
+  }
+
+  .footer-copy {
+    font-size: 0.78rem;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    padding: 14px;
+  }
+
+  .modal-card {
+    max-height: 90dvh;
+    overflow-y: auto;
+    border-radius: 20px;
+  }
+
+  .modal-img {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .modal-content {
+    padding: 24px 20px;
+  }
+
+  #modalCtaBtn {
+    width: 100%;
+    text-align: center;
   }
 }
+
+/* =========================================================
+   CELULARES PEQUEÑOS
+========================================================= */
+
+@media (max-width: 480px) {
+
+  .container {
+    width: calc(100% - 30px);
+  }
+
+  section {
+    padding-block: 58px;
+  }
+
+  .borderless-nav-center {
+    flex-direction: column;
+    gap: 14px;
+    padding-right: 0;
+    padding-top: 28px;
+  }
+
+  .borderless-nav-links {
+    gap: 12px 16px;
+  }
+
+  .borderless-nav-links a {
+    font-size: 0.66rem;
+  }
+
+  .theme-toggle-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .hero {
+    padding-bottom: 42px;
+  }
+
+  .hero-content-wrap {
+    padding-top: 25px;
+  }
+
+  .hero-logo-img {
+    width: min(82%, 260px);
+  }
+
+  .hero-subtitle-intro {
+    font-size: 0.88rem;
+  }
+
+  .hero-showcase-overlay {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-badge-card:last-child {
+    grid-column: auto;
+  }
+
+  .hero-badge-card {
+    padding: 16px;
+  }
+
+  .section-title {
+    font-size: 1.85rem;
+  }
+
+  .section-eyebrow {
+    font-size: 0.72rem;
+  }
+
+  .service-stage {
+    padding: 21px 16px;
+  }
+
+  .service-info h3 {
+    font-size: 1.45rem;
+  }
+
+  .web-style-pills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .web-style-pills .mini-chip:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .process-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .process-card {
+    padding: 23px;
+  }
+
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .project-thumb {
+    aspect-ratio: 16 / 10;
+  }
+
+  .project-body {
+    padding: 20px;
+  }
+
+  .project-body h3 {
+    font-size: 1.18rem;
+  }
+
+  .project-body p {
+    font-size: 0.88rem;
+  }
+
+  .filter-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filter-btn {
+    padding: 11px 8px;
+  }
+
+  .contact-card-apple {
+    padding: 34px 19px;
+  }
+
+  .contact-card-apple h2 {
+    font-size: 2.1rem;
+  }
+
+  .footer-links {
+    gap: 14px;
+  }
+
+  .footer-links a {
+    font-size: 0.82rem;
+  }
+
+  .microapp-metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .modal-content {
+    padding: 22px 17px;
+  }
+}
+
+/* =========================================================
+   ACCESIBILIDAD Y DISPOSITIVOS TÁCTILES
+========================================================= */
+
+/* Evita efectos de movimiento innecesarios en móviles */
+@media (hover: none), (pointer: coarse) {
+  .hero-showcase {
+    transform: none !important;
+  }
+
+  .project-card:hover,
+  .process-card:hover {
+    transform: none;
+  }
+}
+
+/* Respeta la preferencia de movimiento del usuario */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Pantallas muy pequeñas */
+@media (max-width: 360px) {
+
+  .hero-tagline {
+    letter-spacing: 0.1em;
+  }
+
+  .hero-badge-card strong {
+    font-size: 0.94rem;
+  }
+
+  .microapp-widget {
+    padding: 12px;
+  }
+
+  .metric-pill strong {
+    font-size: 1rem;
+  }
+
+  .filter-btn {
+    font-size: 0.73rem;
+  }
+}
+
 
     /* ==========================================================================
        VARIABLES DE DISEÑO (LIGHT: BLANCO + AZULES OSCUROS + RGB(254 139 18)
