@@ -130,17 +130,12 @@ section {
     gap: 24px;
   }
 
-  .hero-laptop-frame {
-    max-width: 580px;
-  }
-
   .hero-showcase-img {
+    max-width: 650px;
+    width: 100%;
     height: auto;
     aspect-ratio: 16 / 9;
-  }
-
-  .hero-laptop-base {
-    max-width: 630px;
+    margin: 0 auto;
   }
 
   .hero-showcase-overlay {
@@ -291,26 +286,12 @@ section {
     transform: none !important;
   }
 
-  .hero-laptop-frame {
-    width: 94%;
-    padding: 4px 4px 5px;
-  }
-
-  .hero-laptop-notch {
-    display: none;
-  }
-
   .hero-showcase-img {
-    width: 100%;
+    width: 94%;
     height: auto;
     aspect-ratio: 16 / 10;
     object-fit: cover;
-  }
-
-  .hero-laptop-base {
-    width: 100%;
-    height: 8px;
-    max-width: 100%;
+    margin: 0 auto;
   }
 
   .hero-showcase-overlay {
@@ -1119,11 +1100,11 @@ section {
       overflow: hidden;
       background-color: #020914;
       color: #ffffff;
-      background-image:
-        radial-gradient(circle at 50% 45%, #01050D 0%, rgba(3, 12, 25, 0.75) 55%, rgba(9, 30, 52, 0.45) 100%),
-        radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 0),
-        radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0),
-        linear-gradient(1deg, #061426 0%, #020914 100%);
+      background-image: radial-gradient(circle at 50% 45%, #000d2a 0%,
+                        rgba(0, 0, 0, 0.75) 55%, rgba(0, 8, 20, 0.57) 100%), 
+                        radial-gradient(rgba(41, 22, 1, 0.08) 1px, transparent 0),
+                        radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0),
+                        linear-gradient(1deg, #061426 0%, #020914 100%);
       background-size: 100% 100%, 22px 22px, 22px 22px, 100% 100%;
       background-position: 0 0, 0 0, 11px 11px, 0 0;
     }
@@ -1178,9 +1159,9 @@ section {
 
     .hero-subtitle-intro {
       max-width: 640px;
-      margin: 14px auto 0;
-      font-size: 1.02rem;
-      color: #b5cae4;
+      margin: 0px auto 0;
+      font-size: 1rem;
+      color: #e0d0c2;
       line-height: 1.55;
     }
 
@@ -1230,42 +1211,16 @@ section {
       transition: transform 0.25s ease-out;
     }
 
-    .hero-laptop-frame {
-      position: relative;
-      max-width: 650px;
-      margin: 0 auto;
-      border-radius: 10px 10px 6px 6px;
-      padding: 1px 5px 5px;
-      background: linear-gradient(217deg, #9d9d9d 0%, #fdfdfd 52%, #a8a8a8 100%);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
-      z-index: 2;
-    }
-
-    .hero-laptop-notch {
-      width: 88px;
-      height: 11px;
-      border-radius: 0 0 8px 8px;
-      margin: -12px auto 8px;
-    }
-
     .hero-showcase-img {
+      max-width: 780px;
       width: 100%;
-      height: 345px;
-      object-fit: cover;
-      border-radius: 10px;
-      background: #091d36;
-      display: block;
-    }
-
-    .hero-laptop-base {
-      max-width: 730px;
-      height: 13px;
+      height: 400px;
       margin: 0 auto;
-      border-radius: 0 0 16px 16px;
-      background: linear-gradient(180deg, #cfdbe8 0%, #bababa 100%);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.62);
+      object-fit: cover;
+      border-radius: 16px;
       position: relative;
       z-index: 2;
+      display: block;
     }
 
     .hero-showcase-overlay {
@@ -2205,6 +2160,271 @@ section {
   }
 }
 
+
+
+/* =========================================================
+   ANIMACIONES EXTRA TEKNOVA — MOVIMIENTO SUAVE Y PROFESIONAL
+   ========================================================= */
+
+/* Barra fina de progreso al desplazarse */
+#teknova-scroll-progress {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 0;
+  height: 3px;
+  z-index: 3000;
+  pointer-events: none;
+  background: linear-gradient(90deg, #084298, #fe8b12);
+  box-shadow: 0 0 12px rgba(254, 139, 18, .35);
+  transition: width .08s linear;
+}
+
+/* Entrada inicial del encabezado */
+.hero-brand-lockup,
+.hero-subtitle-intro,
+.hero-ctas,
+.hero-showcase-img,
+.hero-showcase-overlay {
+  animation: teknova-rise-in .85s cubic-bezier(.2,.75,.25,1) both;
+}
+
+.hero-brand-lockup { animation-delay: .08s; }
+.hero-subtitle-intro { animation-delay: .2s; }
+.hero-ctas { animation-delay: .3s; }
+.hero-showcase-img { animation-delay: .42s; }
+.hero-showcase-overlay { animation-delay: .58s; }
+
+@keyframes teknova-rise-in {
+  from { opacity: 0; transform: translate3d(0, 24px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* Brillo ambiental discreto en el hero */
+.hero::before {
+  content: "";
+  position: absolute;
+  width: min(58vw, 620px);
+  aspect-ratio: 1;
+  left: 50%;
+  top: 30%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(8, 66, 152, .2), transparent 68%);
+  filter: blur(18px);
+  animation: teknova-glow 7s ease-in-out infinite alternate;
+}
+
+@keyframes teknova-glow {
+  from { opacity: .45; scale: .88; }
+  to { opacity: .9; scale: 1.08; }
+}
+
+/* Tarjetas con elevación y reflejo sutil */
+.hero-badge-card,
+.process-card,
+.project-card,
+.contact-card-apple,
+.service-stage {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.hero-badge-card {
+  transition: transform .35s cubic-bezier(.2,.75,.25,1),
+              border-color .35s ease, box-shadow .35s ease;
+}
+
+.hero-badge-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(254, 139, 18, .55);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, .25);
+}
+
+.process-card,
+.project-card,
+.contact-card-apple,
+.service-stage {
+  transition: transform .4s cubic-bezier(.2,.75,.25,1),
+              box-shadow .4s ease, border-color .35s ease;
+}
+
+.process-card:hover,
+.project-card:hover {
+  transform: translateY(-8px);
+}
+
+/* Movimiento suave de imágenes */
+.project-thumb img,
+.web-demo-img,
+.hero-showcase-img {
+  transition: transform .8s cubic-bezier(.2,.75,.25,1),
+              filter .5s ease;
+}
+
+.project-card:hover .project-thumb img {
+  transform: scale(1.075);
+  filter: saturate(1.08);
+}
+
+/* Subrayado animado del menú */
+.borderless-nav-links a {
+  position: relative;
+}
+
+.borderless-nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 2px;
+  border-radius: 4px;
+  background: var(--cta-orange);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform .28s ease;
+}
+
+.borderless-nav-links a:hover::after,
+.borderless-nav-links a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Botones con pequeño destello al pasar el cursor */
+.btn-primary,
+.btn-empecemos,
+.btn-whatsapp-pill,
+.btn-facebook-pill {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.btn-primary::after,
+.btn-empecemos::after,
+.btn-whatsapp-pill::after,
+.btn-facebook-pill::after {
+  content: "";
+  position: absolute;
+  top: -60%;
+  left: -75%;
+  width: 42%;
+  height: 220%;
+  transform: rotate(22deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.38), transparent);
+  transition: left .65s ease;
+  z-index: -1;
+}
+
+.btn-primary:hover::after,
+.btn-empecemos:hover::after,
+.btn-whatsapp-pill:hover::after,
+.btn-facebook-pill:hover::after {
+  left: 140%;
+}
+
+/* Aparición escalonada de tarjetas */
+.process-grid .process-card,
+.portfolio-grid .project-card,
+.hero-showcase-overlay .hero-badge-card {
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.visible .process-card,
+.reveal.visible .project-card {
+  animation: teknova-card-in .65s cubic-bezier(.2,.75,.25,1) both;
+}
+
+.reveal.visible .process-card:nth-child(2),
+.reveal.visible .project-card:nth-child(2) { animation-delay: .08s; }
+
+.reveal.visible .process-card:nth-child(3),
+.reveal.visible .project-card:nth-child(3) { animation-delay: .16s; }
+
+.reveal.visible .process-card:nth-child(4),
+.reveal.visible .project-card:nth-child(4) { animation-delay: .24s; }
+
+@keyframes teknova-card-in {
+  from { opacity: 0; transform: translateY(18px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Cambios de pestañas y filtros más fluidos */
+.service-tab-btn,
+.filter-btn,
+.mini-chip,
+.swatch-btn {
+  transition: transform .25s ease, background .25s ease,
+              color .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.service-tab-btn:hover,
+.filter-btn:hover,
+.mini-chip:hover {
+  transform: translateY(-2px);
+}
+
+.swatch-btn:hover {
+  transform: scale(1.13);
+}
+
+/* Modal con entrada más elegante */
+.modal-card {
+  transform: translateY(18px) scale(.97);
+  opacity: 0;
+  transition: transform .32s cubic-bezier(.2,.75,.25,1), opacity .32s ease;
+}
+
+.modal-backdrop.open .modal-card,
+.modal.open .modal-card {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+/* Estado accesible para teclado */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid rgba(254, 139, 18, .65);
+  outline-offset: 4px;
+}
+
+/* Menos movimiento si el visitante lo solicita */
+@media (prefers-reduced-motion: reduce) {
+  .hero-brand-lockup,
+  .hero-subtitle-intro,
+  .hero-ctas,
+  .hero-showcase-img,
+  .hero-showcase-overlay,
+  .hero::before,
+  .reveal.visible .process-card,
+  .reveal.visible .project-card {
+    animation: none !important;
+  }
+
+  .hero-badge-card,
+  .process-card,
+  .project-card,
+  .contact-card-apple,
+  .service-stage,
+  .project-thumb img,
+  .borderless-nav-links a::after {
+    transition: none !important;
+  }
+}
+
+
+.motion-in {
+  animation: teknova-section-in .7s cubic-bezier(.2,.75,.25,1) both;
+}
+@keyframes teknova-section-in {
+  from { opacity: .45; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-in { animation: none !important; }
+}
+
 </style>
 </head>
 <body>
@@ -2288,16 +2508,12 @@ section {
       </div>
 
       <div class="hero-showcase reveal" id="heroTiltCard">
-        <div class="hero-laptop-frame">
-          <div class="hero-laptop-notch"></div>
-          <img
-            class="hero-showcase-img"
-            src="imaweb.webp"
-            alt="Pantalla de computadora TEKNOVA"
-            onerror="this.onerror=null; this.src='https://placehold.co/1200x700/061426/ffffff?text=Pon+aqui+tu+imagen+hero-laptop.png';"
-          />
-        </div>
-        <div class="hero-laptop-base"></div>
+        <img
+          class="hero-showcase-img"
+          src="imaweb.png"
+          alt="Vista previa TEKNOVA"
+          onerror="this.onerror=null; this.src='https://placehold.co/1200x700/061426/ffffff?text=Pon+aqui+tu+imagen+hero-laptop.png';"
+        />
 
         <div class="hero-showcase-overlay">
           <div class="hero-badge-card">
@@ -2308,10 +2524,10 @@ section {
             <strong>100% Responsive</strong>
             <span>Tu sitio web se adapta a celulares, tablets y computadoras</span>
           </div>
-<div class="hero-badge-card">
-  <strong>Listo para crecer</strong>
-  <span>Soluciones digitales pensadas para impulsar tu negocio</span>
-</div>
+          <div class="hero-badge-card">
+            <strong>Listo para crecer</strong>
+            <span>Soluciones digitales pensadas para impulsar tu negocio</span>
+          </div>
         </div>
       </div>
     </div>
@@ -2874,6 +3090,65 @@ section {
     }, { threshold: 0.12 });
 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-  </script>
+  
+
+    /* ===== INTERACCIONES DE ANIMACIÓN TEKNOVA ===== */
+    // Barra de progreso de lectura
+    const progressBar = document.createElement('div');
+    progressBar.id = 'teknova-scroll-progress';
+    progressBar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(progressBar);
+
+    let progressTicking = false;
+    function updateScrollProgress() {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+      progressBar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+      progressTicking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!progressTicking) {
+        window.requestAnimationFrame(updateScrollProgress);
+        progressTicking = true;
+      }
+    }, { passive: true });
+    updateScrollProgress();
+
+    // Animación de entrada al aparecer en pantalla.
+    // Mantiene el funcionamiento de las clases .reveal existentes.
+    const motionReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!motionReduced && 'IntersectionObserver' in window) {
+      const animatedItems = document.querySelectorAll(
+        '.section-header, .process-card, .project-card, .contact-card-apple, .service-stage'
+      );
+
+      const entranceObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('motion-in');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14, rootMargin: '0px 0px -35px 0px' });
+
+      animatedItems.forEach(item => entranceObserver.observe(item));
+    }
+
+    // Efecto de inclinación del hero solo con mouse/trackpad.
+    const tiltCard = document.getElementById('heroTiltCard');
+    if (tiltCard && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !motionReduced) {
+      tiltCard.addEventListener('mousemove', (event) => {
+        const bounds = tiltCard.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+        const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+        tiltCard.style.transform = `perspective(1100px) rotateY(${x * 2.5}deg) rotateX(${-y * 2.5}deg)`;
+      });
+      tiltCard.addEventListener('mouseleave', () => {
+        tiltCard.style.transform = 'perspective(1100px) rotateY(0deg) rotateX(0deg)';
+      });
+    }
+
+</script>
 </body>
 </html>
