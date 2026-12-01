@@ -865,7 +865,7 @@ section {
 
     /* ==========================================================================
        VARIABLES DE DISEÑO (LIGHT: BLANCO + AZULES OSCUROS + RGB(254 139 18)
-       DARK: NEGRO / GRIS OSCURO NEUTRO + RGB(254 139 18))
+       DARK: NEGRO / GRIS OSCURO NEUTRO + AZUL + RGB(254 139 18))
        ========================================================================== */
     :root {
       --bg-primary: #ffffff;
@@ -906,11 +906,11 @@ section {
       --text-secondary: #a1a1a6;
       --text-tertiary: #86868b;
       --border-subtle: rgba(255, 255, 255, 0.12);
-      --accent: #3f3f46;
-      --accent-hover: #52525b;
-      --accent-soft: rgba(255, 255, 255, 0.09);
-      --facebook-blue: #27272a;
-      --facebook-blue-hover: #3f3f46;
+      --accent: #084298;
+      --accent-hover: #0a58ca;
+      --accent-soft: rgba(8, 66, 152, 0.24);
+      --facebook-blue: #054ada;
+      --facebook-blue-hover: #0a58ca;
       --cta-orange: rgb(254, 139, 18);
       --cta-orange-hover: rgb(255, 154, 46);
       --cta-orange-soft: rgba(254, 139, 18, 0.18);
@@ -1347,12 +1347,13 @@ section {
     .service-tab-btn.active {
       background: var(--accent);
       color: #ffffff;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 6px 16px rgba(8, 66, 152, 0.28);
     }
 
     [data-theme="dark"] .service-tab-btn.active {
-      background: var(--cta-orange);
-      color: var(--cta-ink);
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(8, 66, 152, 0.45);
     }
 
     .service-stage {
@@ -1542,7 +1543,7 @@ section {
     }
 
     [data-theme="dark"] .metric-pill strong {
-      color: var(--cta-orange);
+      color: #4d94ff;
     }
 
     .metric-pill span {
@@ -1670,9 +1671,9 @@ section {
 
     [data-theme="dark"] .filter-btn.active,
     [data-theme="dark"] .filter-btn:hover {
-      background: var(--cta-orange);
-      color: var(--cta-ink);
-      border-color: var(--cta-orange);
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
     }
 
     .portfolio-grid {
@@ -1734,7 +1735,7 @@ section {
     }
 
     [data-theme="dark"] .project-cat {
-      color: var(--cta-orange);
+      color: #4d94ff;
     }
 
     .project-body h3 {
@@ -1802,7 +1803,7 @@ section {
     }
 
     [data-theme="dark"] .contact-card-apple .contact-eyebrow {
-      color: var(--cta-orange);
+      color: #4d94ff;
     }
 
     .contact-card-apple h2 {
@@ -1876,14 +1877,14 @@ section {
       font-weight: 700;
       text-decoration: none;
       border: none;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 8px 20px rgba(5, 74, 218, 0.28);
       transition: var(--transition-smooth);
     }
 
     .btn-facebook-pill:hover {
       background: var(--facebook-blue-hover);
       transform: translateY(-2px);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.32);
+      box-shadow: 0 12px 26px rgba(5, 74, 218, 0.42);
     }
 
     /* ==========================================================================
@@ -2602,7 +2603,7 @@ button:focus-visible {
             <div class="microapp-widget">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
                 <strong style="font-size:0.95rem;">Ejemplo: Calculadora de Tiempo Ahorrado</strong>
-                <span style="font-size:0.75rem; padding:4px 10px; border-radius:999px; background:var(--cta-orange-soft); color:var(--cta-ink); font-weight:700;">Pruébalo</span>
+                <span style="font-size:0.75rem; padding:4px 10px; border-radius:999px; background:var(--cta-orange-soft); color:var(--cta-orange); font-weight:700;">Pruébalo</span>
               </div>
 
               <div class="slider-group">
@@ -3026,8 +3027,12 @@ button:focus-visible {
         const badge = document.getElementById('uiuxBadge');
         const btn = document.getElementById('uiuxActionBtn');
         if (badge && btn) {
-          badge.style.color = color;
-          badge.style.background = 'rgba(254, 139, 18, 0.16)';
+          badge.style.color = color === '#18181b' ? '#f5f5f7' : color;
+          badge.style.background = color === '#084298' || color === '#041c3c'
+            ? 'rgba(8, 66, 152, 0.22)'
+            : color === '#18181b'
+              ? 'rgba(255, 255, 255, 0.14)'
+              : 'rgba(254, 139, 18, 0.16)';
           btn.style.background = color;
           btn.style.color = color === '#084298' || color === '#041c3c' || color === '#18181b' ? '#ffffff' : '#09090b';
         }
